@@ -1,0 +1,29 @@
+/* Air Datepicker in the project colors: only its --adp-* variables are set.
+   No .css extension, so Sass inlines the file. */
+@import 'air-datepicker/air-datepicker';
+
+// "body" keeps this above copies of air-datepicker.css that components import themselves
+body .air-datepicker {
+  --adp-font-family: var(--bs-body-font-family);
+  --adp-border-radius: var(--bs-border-radius);
+  --adp-cell-border-radius: var(--bs-border-radius-sm);
+  --adp-z-index: #{$zindex-dropdown};
+
+  --adp-color: var(--bs-body-color);
+  --adp-color-secondary: var(--bs-secondary-color);
+  --adp-border-color: var(--bs-border-color);
+  --adp-accent-color: var(--bs-primary);
+  --adp-day-name-color: var(--bs-secondary);
+  --adp-day-name-color-hover: var(--bs-primary);
+
+  --adp-background-color-hover: color-mix(in srgb, var(--bs-primary) 10%, white);
+  --adp-background-color-active: color-mix(in srgb, var(--bs-primary) 20%, white);
+  --adp-background-color-in-range: color-mix(in srgb, var(--bs-primary) 10%, white);
+  --adp-background-color-in-range-focused: color-mix(in srgb, var(--bs-primary) 20%, white);
+  --adp-background-color-selected-other-month: color-mix(in srgb, var(--bs-primary) 50%, white);
+  --adp-background-color-selected-other-month-focused: color-mix(in srgb, var(--bs-primary) 65%, white);
+  --adp-cell-background-color-selected: var(--bs-primary);
+  --adp-cell-background-color-selected-hover: color-mix(in srgb, var(--bs-primary) 85%, black);
+  --adp-cell-background-color-in-range: color-mix(in srgb, var(--bs-primary) 10%, white);
+  --adp-cell-background-color-in-range-hover: color-mix(in srgb, var(--bs-primary) 20%, white);
+}
