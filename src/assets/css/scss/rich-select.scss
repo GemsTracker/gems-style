@@ -1,0 +1,61 @@
+/* Tom Select, in the Bootstrap 5 theme compiled with our own Bootstrap variables.
+   Import after bootstrap, the *-bootstrap-based-variables and forms.scss. */
+@import 'tom-select/dist/scss/tom-select.bootstrap5';
+
+// Projects set --bs-primary at runtime, so derive the tints from it here instead of from $primary
+.ts-wrapper, .ts-dropdown {
+  --gems-select-item-background-color: color-mix(in srgb, var(--bs-primary) 10%, white);
+  --gems-select-item-border-color: color-mix(in srgb, var(--bs-primary) 35%, white);
+}
+
+.ts-wrapper.multi .ts-control > .item {
+  background: var(--gems-select-item-background-color);
+  border: 1px solid var(--gems-select-item-border-color);
+  color: var(--bs-body-color);
+
+  &.active {
+    background: var(--bs-primary);
+    border-color: var(--bs-primary);
+    color: white;
+  }
+}
+
+.ts-wrapper.plugin-remove_button:not(.rtl) .item .remove {
+  border-left-color: var(--gems-select-item-border-color);
+
+  &:hover {
+    background: var(--bs-danger);
+    color: white;
+  }
+}
+
+.ts-dropdown {
+  .active {
+    background-color: var(--gems-select-item-background-color);
+    color: var(--bs-body-color);
+  }
+  [data-selectable] .highlight {
+    background: var(--gems-select-item-border-color);
+  }
+}
+
+// forms.scss sets .form-control to inline-block with width auto, which collapses the wrapper
+.form-horizontal .form-group .ts-wrapper.form-control {
+  display: flex;
+  width: 100%;
+}
+.form-inline .ts-wrapper.form-control {
+  display: inline-flex;
+  min-width: 15rem;
+}
+
+// One selected item per row: class="rich-select rich-select-rows"
+.ts-wrapper.multi.rich-select-rows .ts-control {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+
+  > .item {
+    justify-content: space-between;
+  }
+}
